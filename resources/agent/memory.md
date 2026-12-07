@@ -291,6 +291,6 @@ result = memory.search("用户喜欢什么颜色?", user_id="user123")
 - [Tool Use 资源](../tools.md)
 - [返回 Agent 资源总览](./README.md)
 
-**🔗 完整论文列表**：查看 [Awesome-Awesome-LLM](https://github.com/adongwanai/Awesome-Awesome-LLM)
+**🔗 完整论文列表**：查看 [Awesome-Awesome-LLMs](https://github.com/adongwanai/Awesome-Awesome-LLMs) **最近核验：2026-12-07（链接与 README；LLM awesome 列表的元合集）**
 
 

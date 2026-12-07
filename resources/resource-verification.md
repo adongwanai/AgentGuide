@@ -65,7 +65,17 @@ topic:
 | [LangChain v1 Migration](https://docs.langchain.com/oss/python/migrate/langchain-v1) | 2026-11-05 | `create_agent` 与 middleware；旧组件迁入 `langchain-classic` 的范围 |
 | [LangSmith Observability](https://docs.langchain.com/langsmith/observability) | 2026-11-05 | 执行轨迹、调试和可观测性入口 |
 
+## Agent 资源页链接修正
+
+原地址返回 404（GitHub API 与网页均为 404，无重定向），改为当前仓库地址后核对 README，确认是同一项目。没有安装或运行示例。
+
+| 资源 / 上游依据 | 最近核验 | 范围与适用限制 |
+| --- | --- | --- |
+| [Awesome-Awesome-LLMs](https://github.com/adongwanai/Awesome-Awesome-LLMs) | 2026-12-07 | 链接与 README；原写作 `adongwanai/Awesome-Awesome-LLM`（缺 s）为 404；LLM 相关 awesome 列表的元合集，不是逐篇论文清单；用于 [Agent Memory 资源](./agent/memory.md) |
+| [ARES](https://github.com/stanford-futuredata/ARES) / [论文](https://arxiv.org/abs/2311.09476) | 2026-12-07 | 链接与 README；原写作 `stanford-oval/ares` 为 404；RAG 系统自动化评测框架（PyPI 包 `ares-ai`），上游最近提交为 2025-03，Star 约 740；未运行示例；用于 [Evaluation Harness](./agent/evaluation-harness.md) |
+
 ## 维护记录
 
 - 2026-11-05：建立首批逐项核验日期，范围包括链接、资源定位及上表官方 API 文档。没有把构建通过、HTTP 成功或上游自报成绩记作示例运行通过。
 - 2026-11-05：工程路线移除 LLM Cookbook 的两处推荐，替换旧版 LangChain quickstart、Agent、工具、SQL、memory、错误处理及异步/批量调用入口，更新对应学习目标。
+- 2026-12-07：修正 `resources/agent/memory.md` 与 `resources/agent/evaluation-harness.md` 中两个 404 的 GitHub 地址（Awesome-Awesome-LLMs、ARES），按上表核对链接与 README；ARES 的 Star 数按 GitHub API 由“1k+”改为“700+”。`resources/agent/README.md` 中同样拼错的两处 Awesome-Awesome-LLMs 地址留待 #178 合并后再改。
