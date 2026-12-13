@@ -467,7 +467,7 @@ class LibraryEnv:
         else:
             try:
                 result = getattr(self, name)(**args)
-            except TypeError as e:                 # 模型传错参数时返回错误，而不是让环境崩掉
+            except (TypeError, sqlite3.Error) as e:  # 参数名或类型不对时返回错误，而不是让环境崩掉
                 result = {"error": str(e)}
         self.calls.append((name, args, result))
         return result
@@ -518,7 +518,12 @@ def rollout(client, model, task=TASK, max_turns=10):
         if not msg.tool_calls:
             break
         for tc in msg.tool_calls:
-            result = env.step(tc.function.name, json.loads(tc.function.arguments))
+            try:
+                args = json.loads(tc.function.arguments)
+            except json.JSONDecodeError as e:      # 模型输出的参数不是合法 JSON，也当成工具错误返回
+                result = {"error": f"invalid JSON arguments: {e}"}
+            else:
+                result = env.step(tc.function.name, args)
             messages.append({"role": "tool", "tool_call_id": tc.id,
                              "content": json.dumps(result, ensure_ascii=False)})
     return {"task_id": task["id"], "messages": messages, "verification": verify(env)}
@@ -526,7 +531,7 @@ def rollout(client, model, task=TASK, max_turns=10):
 
 用法：`from openai import OpenAI; rollout(OpenAI(base_url="http://localhost:8000/v1", api_key="EMPTY"), "Qwen/Qwen3-32B")`。vLLM 起服务时要打开工具调用（`--enable-auto-tool-choice` 加上对应模型的 `--tool-call-parser`）。每条任务跑 4 到 8 次，reward 为 1 的轨迹可以进 SFT，通过率居中的任务可以进 RL。
 
-这个环境已经用三种脚本策略测过：按正确顺序操作 reward 为 1；还错书时终态和过程两项检查都失败；传错参数或调用不存在的工具时，环境返回错误信息，不会崩溃。
+这个环境已经用三种脚本策略测过：按正确顺序操作 reward 为 1；还错书时终态和过程两项检查都失败；传错参数名或参数类型、调用不存在的工具时，环境返回错误信息，不会崩溃；模型给出的参数不是合法 JSON 时，`rollout` 也会把错误作为工具结果返回给模型。
 
 **从 1 个环境扩到 100 个：**
 
