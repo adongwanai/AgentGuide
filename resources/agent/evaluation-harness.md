@@ -106,7 +106,7 @@ DeepEval 和 Promptfoo 在上方原条目维护，不重复新增项目卡片。
 | **[RAGAS](https://github.com/vibrantlabsai/ragas)** | — | Python | 分别检查答案与检索上下文，支持参考答案/参考证据驱动的评测 | RAG 系统质量与失败面诊断 | ⭐⭐ |
 | **[FlashRAG](https://github.com/RUC-NLPIR/FlashRAG)** | 4k+ | Python | 人大出品，RAG 训练与评测一体化 | RAG 研究与快速实验 | ⭐⭐⭐ |
 | **[TruLens](https://github.com/truera/trulens)** | 3k+ | Python | RAG 可观测性与评测平台 | 生产环境 RAG 监控 | ⭐⭐⭐ |
-| **[ARES](https://github.com/stanford-oval/ares)** | 1k+ | Python | 斯坦福出品，自动化 RAG 评测 | RAG 评测自动化 | ⭐⭐⭐ |
+| **[ARES](https://github.com/stanford-futuredata/ARES)** | 700+ | Python | 斯坦福出品，自动化 RAG 评测（最近核验：2026-12-07，链接与 README；未运行示例） | RAG 评测自动化 | ⭐⭐⭐ |
 
 <a id="rag-diagnostics"></a>
 
