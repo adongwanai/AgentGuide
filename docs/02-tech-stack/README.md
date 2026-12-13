@@ -137,11 +137,15 @@ Agent Harness 工程
   - 工具设计、上下文注入
   - 适合：提升 Agent 能力上限
 
-#### 第五步：模型微调（算法岗必备）
+#### 第五步：模型微调与数据工程（算法岗必备）
 - **[16-sft-finetuning.md](./16-sft-finetuning.md)**
   - SFT 监督微调完全指南
   - Function Call 微调
   - 适合：算法工程师优化模型
+- **[30-llm-data-cleaning-and-synthesis-guide.md](./30-llm-data-cleaning-and-synthesis-guide.md)** ⭐ 核心
+  - 覆盖预训练语料、SFT、RL、Agent 环境到 Coding Agent 的全阶段洗数据与合成实战
+  - 附 5 套可运行最小代码配方、交付质检清单与 83 篇论文总表
+  - 适合：想直接动手搭建可验证数据管线的算法与工程同学
 
 #### 第六步：总结失败经验
 - **[lessons-learned.md](./23-lessons-learned.md)**
@@ -391,7 +395,8 @@ Agent Harness 工程
 2. 14-context-engineering.md - 优化方向
 3. 15-agent-memory.md - Memory 算法
 4. 16-sft-finetuning.md - 模型微调
-5. context-engineering-practices.md - 业界实践
+5. 30-llm-data-cleaning-and-synthesis-guide.md - 全阶段洗数据与数据合成实战
+6. context-engineering-practices.md - 业界实践
 
 **项目方向**：
 - Agent Memory 压缩算法（存储 -60%）
@@ -554,5 +559,6 @@ Agent Harness 工程
 | [Agent Harness Engineering：把裸模型变成能干活的系统](./27-agent-harness-engineering.md) | 教程 | 已发布 | 高阶 | Agent、上下文工程、MCP |
 | [多模态 RAG 管线](./28-multimodal-rag-pipeline.md) | 教程 | 已发布 | 进阶 | 多模态、RAG |
 | [向量数据库选型指南](./29-vector-database-selection.md) | 教程 | 已发布 | 进阶 | RAG、框架工具 |
+| [如何快速上手洗数据](./30-llm-data-cleaning-and-synthesis-guide.md) | 教程 | 已发布 | 进阶 | 模型训练、Agent、Coding Agent |
 | [AI Agent 评估完全指南](./agent-evaluation-complete-guide.md) | 教程 | 已发布 | 高阶 | Agent、评测 |
 <!-- AUTO-GENERATED-CONTENT:END -->

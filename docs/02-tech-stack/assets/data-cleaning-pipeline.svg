@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 500" width="1180" height="500">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#EEF4FF"/>
+    </linearGradient>
+    <linearGradient id="headerBadge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+    <linearGradient id="cEval" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="cSample" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#0EA5E9"/>
+    </linearGradient>
+    <linearGradient id="cGen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+    <linearGradient id="cVerify" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+    <linearGradient id="cFilter" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0D9488"/>
+      <stop offset="100%" stop-color="#14B8A6"/>
+    </linearGradient>
+    <linearGradient id="cAblation" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#16A34A"/>
+      <stop offset="100%" stop-color="#22C55E"/>
+    </linearGradient>
+    <linearGradient id="diffZoneBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#EEF2FF"/>
+    </linearGradient>
+    <linearGradient id="prodGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#DCFCE7"/>
+      <stop offset="100%" stop-color="#D1FAE5"/>
+    </linearGradient>
+    <filter id="cardShadow">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Outer Canvas -->
+  <rect x="0" y="0" width="1180" height="500" rx="18" fill="url(#bgGrad)" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- Header Area -->
+  <rect x="32" y="22" width="112" height="28" rx="14" fill="url(#headerBadge)"/>
+  <text x="88" y="41" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="bold" fill="#FFFFFF" text-anchor="middle">通用方法论</text>
+  <text x="158" y="42" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="bold" fill="#0F172A">洗数据与合成数据的通用闭环管线</text>
+  <text x="32" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#475569">全训练阶段复用同一闭环：先定评测基线，再经采样、生成、验证、过滤，最后以小模型消融确认并反向迭代</text>
+
+  <!-- Highlight Zone for Stage-Specific Core (Step 3 + Step 4) -->
+  <rect x="396" y="94" width="388" height="224" rx="14" fill="url(#diffZoneBg)" stroke="#818CF8" stroke-width="1.8" stroke-dasharray="6,4"/>
+  <rect x="420" y="104" width="340" height="28" rx="14" fill="#4F46E5"/>
+  <text x="590" y="123" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">核心差异区（预训练 / SFT / RL / Agent）</text>
+
+  <!-- Step 1: Eval -->
+  <g filter="url(#cardShadow)">
+    <rect x="32" y="148" width="154" height="154" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+    <rect x="32" y="148" width="154" height="36" rx="12" fill="url(#cEval)"/>
+    <rect x="32" y="172" width="154" height="12" fill="url(#cEval)"/>
+  </g>
+  <circle cx="54" cy="166" r="11" fill="#FFFFFF" fill-opacity="0.22"/>
+  <text x="54" y="170" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">01</text>
+  <text x="72" y="171" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF">定评测</text>
+  <text x="44" y="208" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="bold" fill="#1E293B">先定尺子再开工</text>
+  <text x="44" y="232" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#475569">• Held-out 评测集</text>
+  <text x="44" y="253" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#475569">• 自动判分脚本</text>
+  <text x="44" y="274" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#475569">• 锁定 Baseline 分</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="186" y1="225" x2="210" y2="225" stroke="#64748B" stroke-width="2.2"/>
+  <polygon points="210,219 220,225 210,231" fill="#64748B"/>
+
+  <!-- Step 2: Sample -->
+  <g filter="url(#cardShadow)">
+    <rect x="220" y="148" width="154" height="154" rx="12" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.5"/>
+    <rect x="220" y="148" width="154" height="36" rx="12" fill="url(#cSample)"/>
+    <rect x="220" y="172" width="154" height="12" fill="url(#cSample)"/>
+  </g>
+  <circle cx="242" cy="166" r="11" fill="#FFFFFF" fill-opacity="0.22"/>
+  <text x="242" y="170" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">02</text>
+  <text x="260" y="171" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF">采样空间</text>
+  <text x="232" y="208" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="bold" fill="#0369A1">多样性从这里来</text>
+  <text x="232" y="232" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#475569">• 领域×技能×难度</text>
+  <text x="232" y="253" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#475569">• 多样 Persona 种子</text>
+  <text x="232" y="274" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#475569">• 真实文档/仓库/API</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="374" y1="225" x2="404" y2="225" stroke="#3B82F6" stroke-width="2.2"/>
+  <polygon points="404,219 414,225 404,231" fill="#3B82F6"/>
+
+  <!-- Step 3: Generate -->
+  <g filter="url(#cardShadow)">
+    <rect x="414" y="148" width="160" height="154" rx="12" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5"/>
+    <rect x="414" y="148" width="160" height="36" rx="12" fill="url(#cGen)"/>
+    <rect x="414" y="172" width="160" height="12" fill="url(#cGen)"/>
+  </g>
+  <circle cx="436" cy="166" r="11" fill="#FFFFFF" fill-opacity="0.22"/>
+  <text x="436" y="170" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">03</text>
+  <text x="454" y="171" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF">生成 / 改写</text>
+  <text x="426" y="208" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="bold" fill="#1D4ED8">多源合成防坍缩</text>
+  <text x="426" y="232" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#475569">• 结构化回收改写</text>
+  <text x="426" y="253" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#475569">• 出题作答分步调</text>
+  <text x="426" y="274" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#475569">• 环境交互采轨迹</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="574" y1="225" x2="598" y2="225" stroke="#4F46E5" stroke-width="2.2"/>
+  <polygon points="598,219 608,225 598,231" fill="#4F46E5"/>
+
+  <!-- Step 4: Verify -->
+  <g filter="url(#cardShadow)">
+    <rect x="608" y="148" width="160" height="154" rx="12" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.5"/>
+    <rect x="608" y="148" width="160" height="36" rx="12" fill="url(#cVerify)"/>
+    <rect x="608" y="172" width="160" height="12" fill="url(#cVerify)"/>
+  </g>
+  <circle cx="630" cy="166" r="11" fill="#FFFFFF" fill-opacity="0.22"/>
+  <text x="630" y="170" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">04</text>
+  <text x="648" y="171" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF">验证 Verifier</text>
+  <text x="620" y="208" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="bold" fill="#4338CA">能验证就不靠 Judge</text>
+  <text x="620" y="232" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#475569">• 单测/执行/符号校验</text>
+  <text x="620" y="253" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#475569">• 开放题用清单 Rubric</text>
+  <text x="620" y="274" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#475569">• 终态+过程防作弊</text>
+
+  <!-- Arrow 4 -> 5 -->
+  <line x1="768" y1="225" x2="796" y2="225" stroke="#0D9488" stroke-width="2.2"/>
+  <polygon points="796,219 806,225 796,231" fill="#0D9488"/>
+
+  <!-- Step 5: Filter -->
+  <g filter="url(#cardShadow)">
+    <rect x="806" y="148" width="158" height="154" rx="12" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.5"/>
+    <rect x="806" y="148" width="158" height="36" rx="12" fill="url(#cFilter)"/>
+    <rect x="806" y="172" width="158" height="12" fill="url(#cFilter)"/>
+  </g>
+  <circle cx="828" cy="166" r="11" fill="#FFFFFF" fill-opacity="0.22"/>
+  <text x="828" y="170" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">05</text>
+  <text x="846" y="171" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF">过滤与分桶</text>
+  <text x="818" y="208" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="bold" fill="#0F766E">控分布、清污染</text>
+  <text x="818" y="232" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#475569">• MinHash+语义去重</text>
+  <text x="818" y="253" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#475569">• 13-gram 评测去污</text>
+  <text x="818" y="274" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#475569">• pass@k 筛中等难度</text>
+
+  <!-- Arrow 5 -> 6 -->
+  <line x1="964" y1="225" x2="988" y2="225" stroke="#16A34A" stroke-width="2.2"/>
+  <polygon points="988,219 998,225 988,231" fill="#16A34A"/>
+
+  <!-- Step 6: Ablation -->
+  <g filter="url(#cardShadow)">
+    <rect x="998" y="148" width="152" height="154" rx="12" fill="#FFFFFF" stroke="#86EFAC" stroke-width="1.5"/>
+    <rect x="998" y="148" width="152" height="36" rx="12" fill="url(#cAblation)"/>
+    <rect x="998" y="172" width="152" height="12" fill="url(#cAblation)"/>
+  </g>
+  <circle cx="1020" cy="166" r="11" fill="#FFFFFF" fill-opacity="0.22"/>
+  <text x="1020" y="170" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">06</text>
+  <text x="1038" y="171" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" font-weight="bold" fill="#FFFFFF">小模型消融</text>
+  <text x="1010" y="208" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="bold" fill="#15803D">验证有效再放量</text>
+  <text x="1010" y="232" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#475569">• 同预算跑 Eval 对比</text>
+  <text x="1010" y="253" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#475569">• 抽检 50 留 + 50 弃</text>
+  <text x="1010" y="274" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#475569">• 全字段可追溯存档</text>
+
+  <!-- Side Branch: .dropped archive from Step 5 -->
+  <line x1="885" y1="302" x2="885" y2="344" stroke="#64748B" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <polygon points="880,342 885,351 890,342" fill="#64748B"/>
+  <rect x="786" y="352" width="190" height="54" rx="10" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="881" y="375" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="bold" fill="#334155" text-anchor="middle">丢弃样本归档（.dropped）</text>
+  <text x="881" y="395" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#64748B" text-anchor="middle">记录 drop_reason 查误伤</text>
+
+  <!-- Pass Output from Step 6 -->
+  <line x1="1084" y1="302" x2="1084" y2="344" stroke="#16A34A" stroke-width="2.2"/>
+  <polygon points="1078,342 1084,352 1090,342" fill="#16A34A"/>
+  <rect x="1010" y="352" width="144" height="54" rx="10" fill="url(#prodGrad)" stroke="#16A34A" stroke-width="1.5"/>
+  <text x="1082" y="375" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="bold" fill="#14532D" text-anchor="middle">达标 → 放量</text>
+  <text x="1082" y="395" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#166534" text-anchor="middle">与真实数据混配入库</text>
+
+  <!-- Feedback Loop (Fail / Iterate) routed cleanly through corridor x=993 between .dropped(976) and Pass(1010) -->
+  <polyline points="1018,302 1018,324 993,324 993,450 297,450 297,310" fill="none" stroke="#EA580C" stroke-width="2.4" stroke-linejoin="round"/>
+  <polygon points="291,312 297,302 303,312" fill="#EA580C"/>
+
+  <!-- Feedback secondary arrows rising cleanly from top of callout pill (y=431) to Step 3 and Step 4 -->
+  <line x1="494" y1="431" x2="494" y2="310" stroke="#EA580C" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <polygon points="489,312 494,302 499,312" fill="#EA580C"/>
+
+  <line x1="688" y1="431" x2="688" y2="310" stroke="#EA580C" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <polygon points="683,312 688,302 693,312" fill="#EA580C"/>
+
+  <!-- Feedback Callout Pill -->
+  <rect x="336" y="431" width="520" height="38" rx="19" fill="#FFF7ED" stroke="#FB923C" stroke-width="1.6"/>
+  <text x="596" y="455" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="bold" fill="#C2410C" text-anchor="middle">← 消融不达标？优先排查「采样空间」与「Verifier」，而非盲目扩数据量</text>
+
+  <!-- Traceability Footer Pill on Bottom Left -->
+  <rect x="32" y="352" width="246" height="54" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="155" y="375" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="bold" fill="#1E293B" text-anchor="middle">全程元数据可追溯</text>
+  <text x="155" y="395" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="10.5" fill="#64748B" text-anchor="middle">source · generator · verification · quality</text>
+</svg>

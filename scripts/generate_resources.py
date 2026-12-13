@@ -28,6 +28,7 @@ FEATURED_PATHS = {
     "docs/00-getting-started/README.md",
     "docs/00-getting-started/02-first-7-days.md",
     "docs/02-tech-stack/27-agent-harness-engineering.md",
+    "docs/02-tech-stack/30-llm-data-cleaning-and-synthesis-guide.md",
     "docs/03-practice/05-ship-agent-project.md",
     "docs/04-interview/README.md",
     "docs/04-interview/22-algorithm-ai-coding-question-bank.md",

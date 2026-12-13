@@ -1262,7 +1262,8 @@ AgentGuide 提供 **简历级实战项目**，每个项目都提供：
 - 自我修正机制训练
 
 📖 [实战：SFT 监督微调](./docs/02-tech-stack/16-sft-finetuning.md)  
-📖 [Post-Training 完整面试指南](./docs/02-tech-stack/25-post-training-complete-guide.md) 🆕
+📖 [Post-Training 完整面试指南](./docs/02-tech-stack/25-post-training-complete-guide.md)  
+📖 [如何快速上手洗数据（预训练 / SFT / RL / Agent / Coding Agent 实战）](./docs/02-tech-stack/30-llm-data-cleaning-and-synthesis-guide.md) 🆕
 
 </td>
 <td width="50%">

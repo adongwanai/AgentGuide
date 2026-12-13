@@ -54,6 +54,7 @@ topic:
 - [经验与教训](./02-tech-stack/23-lessons-learned.md)
 - [Agent 沙箱指南](./02-tech-stack/24-agent-sandbox-guide.md)
 - [后训练完整指南](./02-tech-stack/25-post-training-complete-guide.md)
+- [如何快速上手洗数据](./02-tech-stack/30-llm-data-cleaning-and-synthesis-guide.md)
 - [Agent Evaluation Harness](./02-tech-stack/26-agent-evaluation-harness-guide.md)
 - [Agent Harness Engineering](./02-tech-stack/27-agent-harness-engineering.md)
 - [Agent 评估完整指南](./02-tech-stack/agent-evaluation-complete-guide.md)
@@ -164,6 +165,7 @@ topic:
 | [Agent Harness Engineering：把裸模型变成能干活的系统](./02-tech-stack/27-agent-harness-engineering.md) | 教程 | 已发布 | 高阶 | Agent、上下文工程、MCP |
 | [多模态 RAG 管线](./02-tech-stack/28-multimodal-rag-pipeline.md) | 教程 | 已发布 | 进阶 | 多模态、RAG |
 | [向量数据库选型指南](./02-tech-stack/29-vector-database-selection.md) | 教程 | 已发布 | 进阶 | RAG、框架工具 |
+| [如何快速上手洗数据](./02-tech-stack/30-llm-data-cleaning-and-synthesis-guide.md) | 教程 | 已发布 | 进阶 | 模型训练、Agent、Coding Agent |
 | [AI Agent 评估完全指南](./02-tech-stack/agent-evaluation-complete-guide.md) | 教程 | 已发布 | 高阶 | Agent、评测 |
 | [技术栈：以上下文工程为核心的 Agent 开发](./02-tech-stack/README.md) | 入口页 | 已发布 | 通用 | Agent、上下文工程、框架工具 |
 | [Agent 安全防护](./03-practice/03-agent-security.md) | 实践指南 | 已发布 | 高阶 | Agent、安全、项目实战 |
