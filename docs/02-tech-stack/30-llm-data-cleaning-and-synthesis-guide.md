@@ -10,7 +10,7 @@ topic:
 
 # 如何快速上手洗数据
 
-> 2026 年大模型数据工程实战笔记：覆盖预训练语料清洗改写、SFT 合成配方、RL 难度分桶与 Rubric、Agent 可执行环境及 Coding Agent 防 Hacking，附 5 套可运行代码模板与 83 篇论文总表。（2026-12-12 · 作者：阿东）
+> 2026 年大模型数据工程实战笔记：覆盖预训练语料清洗改写、SFT 合成配方、RL 难度分桶与 Rubric、Agent 可执行环境及 Coding Agent 防 Hacking，附 5 套可运行代码模板与 88 篇论文总表。（2026-12-12 · 作者：阿东）
 
 ---
 
@@ -1207,6 +1207,7 @@ if __name__ == "__main__":
 | **[LiteCoder-Terminal](https://arxiv.org/abs/2605.29559)** | 五 | 长程终端环境 |
 | **[Endless Terminals](https://arxiv.org/abs/2601.16443)** | 五 | 终端 RL 环境扩展 |
 | **[TMax](https://arxiv.org/abs/2606.23321)** | 五 | 终端 agent 简单配方 |
+| **[SkillSynth](https://arxiv.org/abs/2604.25727)** | 五 | 技能图驱动的终端任务合成 |
 | **[Learning Generalizable Behaviors for Terminal Agents](https://arxiv.org/abs/2608.22631)** | 五 | 环境设计与泛化 |
 | **[FrogNano](https://arxiv.org/abs/2609.07925)** | 五 | 在线任务合成 |
 | **[Self-play SWE-RL](https://arxiv.org/abs/2512.18552)** | 五 | 自博弈注入 / 修复 bug |
@@ -1227,8 +1228,12 @@ if __name__ == "__main__":
 | **[SIFT](https://arxiv.org/abs/2609.19526)** | 五 | 低成本评估自修改 |
 | **[Evaluation-Free RSI](https://arxiv.org/abs/2611.21056)** | 五 | 不跑下游评估的 RSI |
 | **[Hyperagents](https://arxiv.org/abs/2603.19461)** | 五 | 跨领域自改进 |
+| **[AIDE²](https://arxiv.org/abs/2609.26457)** | 五 | 研究 agent 递归改写自身代码 |
+| **[MASS](https://arxiv.org/abs/2610.12176)** | 五 | 多 agent 自监督 RSI |
+| **[Audit the Scaffold, Not the Checkpoint](https://arxiv.org/abs/2609.34924)** | 五 | 审计 scaffold 而非只看权重 |
 | **[RSI 综述](https://arxiv.org/abs/2607.07663)** | 五 | 有界 vs 开放式 RSI |
 | **[Terminal-Bench 2.0](https://arxiv.org/abs/2601.11868)** | 榜单 | 终端评测 |
 | **[SWE-Bench Pro](https://arxiv.org/abs/2509.16941)** | 榜单 | 企业级 SWE 评测 |
 | **[SWE-Bench Pro V2](https://arxiv.org/abs/2610.24206)** | 榜单 | 修订后的公开集 |
 | **[SWE-Bench Pro Verified](https://arxiv.org/abs/2609.08149)** | 榜单 | 人工核验版 |
+| **[K2-Horizon](https://arxiv.org/abs/2611.21003)** | 信息源 | 全生命周期开源，含训练数据 |
