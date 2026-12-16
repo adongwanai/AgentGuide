@@ -144,7 +144,7 @@ Agent Harness 工程
   - 适合：算法工程师优化模型
 - **[30-llm-data-cleaning-and-synthesis-guide.md](./30-llm-data-cleaning-and-synthesis-guide.md)** ⭐ 核心
   - 覆盖预训练语料、SFT、RL、Agent 环境到 Coding Agent 的全阶段洗数据与合成实战
-  - 附 5 套可运行最小代码配方、交付质检清单与 83 篇论文总表
+  - 附 5 套可运行最小代码配方、交付质检清单与 88 篇论文总表
   - 适合：想直接动手搭建可验证数据管线的算法与工程同学
 
 #### 第六步：总结失败经验
