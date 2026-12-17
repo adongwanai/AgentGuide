@@ -133,7 +133,7 @@ topic:
     
 - **[MiniRAG](https://github.com/HKUDS/MiniRAG)** - 让小模型也能有好RAG性能的极简框架
     
-- **[Chonkie](https://github.com/bhavnicksm/chonkie)** - 轻量快速的文本分块库
+- **[Chonkie](https://github.com/feyninc/chonkie)** - 轻量快速的文本分块库 **最近核验：2026-12-17（链接与 README；未运行示例）**
     
 - **[Rankify](https://github.com/DataScienceUIBK/rankify)** - 检索、重排序和RAG的综合工具包
     

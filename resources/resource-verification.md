@@ -47,6 +47,19 @@ topic:
 | [Maxime Labonne Articles](https://mlabonne.github.io/blog/) | 2026-11-05 | 链接与文章目录；LLM 技术文章及部分 Notebook，版本和硬件需求按单篇核对；未运行 Notebook |
 | [LLM-Action](https://github.com/liguodongiot/llm-action) | 2026-11-05 | 链接与目录；训练、推理及工程实践资料；未运行训练或部署 |
 
+## RAG 与 RSI 资源页链接修正
+
+原地址的 GitHub API 与网页均返回 404（无重定向）。下表的新地址都核对了 README 或正文，确认是同一项目或同一份内容；没有安装或运行示例。
+
+| 资源 / 上游依据 | 最近核验 | 范围与适用限制 |
+| --- | --- | --- |
+| [Chonkie](https://github.com/feyninc/chonkie) | 2026-12-17 | 链接与 README；原写作 `bhavnicksm/chonkie`，仓库已迁到 `feyninc` 组织（`chonkie-inc/chonkie` 也会重定向到这里），定位从“分块库”扩展为 RAG 数据摄取库，分块仍是核心功能；用于 [RAG 开源项目](./rag/projects.md) |
+| [Reflexion](https://github.com/noahshinn/reflexion) / [论文](https://arxiv.org/abs/2303.11366) | 2026-12-17 | 链接与 README；原写作 `noahshinn024/reflexion`，作者账号改名；README 标题即 NeurIPS 2023 论文；用于 [Agentic RAG 论文与项目](./rag/papers/agentic_rag/agentic_rag.md) |
+| [Agentic RAG: turbocharge your RAG with query reformulation and self-query](https://huggingface.co/learn/cookbook/en/agent_rag) | 2026-12-17 | 链接与正文；原写作 `aymericroucher/agentic-rag-query-reformulation`，该仓库不存在；条目描述的 smolagents + HyDE + Self-Query 方案来自这篇 Hugging Face Cookbook（作者 Aymeric Roucher）；未运行 Notebook；用于 [Agentic RAG 论文与项目](./rag/papers/agentic_rag/agentic_rag.md) |
+| [weco-cli](https://github.com/WecoAI/weco-cli) | 2026-12-17 | 链接与 README；原写作 `weco-ai/weco-cli`，实际组织名为 `WecoAI`；README 关联 AIDE 论文，`pip install weco`；未运行示例；用于 [递归自我改进全景](../docs/06-research-frontiers/02-recursive-self-improvement-landscape.md) |
+
+REPLUG 条目原来列的 `swj0419/REPLUG` 为 404，论文页面没有给出官方代码地址，GitHub 上也没有找到作者发布的实现，因此只删除这一行 GitHub 链接，保留论文链接。
+
 ## 工程路线的 LangChain 文档
 
 本次直接读取官方文档正文并核对以下概念与接口；对应[工程落地路线](../docs/05-roadmaps/learning-roadmap-development.md)。选择自己实际安装的版本，记录 Python、LangChain、provider 包和模型配置。没有执行需要 API Key 的模型调用。
@@ -69,3 +82,4 @@ topic:
 
 - 2026-11-05：建立首批逐项核验日期，范围包括链接、资源定位及上表官方 API 文档。没有把构建通过、HTTP 成功或上游自报成绩记作示例运行通过。
 - 2026-11-05：工程路线移除 LLM Cookbook 的两处推荐，替换旧版 LangChain quickstart、Agent、工具、SQL、memory、错误处理及异步/批量调用入口，更新对应学习目标。
+- 2026-12-17：修正 RAG 开源项目、Agentic RAG 论文与项目、递归自我改进全景三页中 4 个 404 的 GitHub 地址（Chonkie、Reflexion、Hugging Face Agentic RAG 教程、weco-cli 两处），删除 REPLUG 不存在的代码链接；按上表核对链接与 README / 正文。其余仍失效的地址（Gurubase、Engramic、Azure GPT-RAG Agentic、LlamaCloud Demo 等）需要决定删除或替换，暂未改动。

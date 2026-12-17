@@ -77,7 +77,7 @@ topic:
 ### 🔧 3. 自适应与纠错RAG
 
 #### Hugging Face Agentic RAG
-- **GitHub**: https://github.com/aymericroucher/agentic-rag-query-reformulation
+- **教程**: https://huggingface.co/learn/cookbook/en/agent_rag （Hugging Face Cookbook，作者 Aymeric Roucher；最近核验：2026-12-17，链接与正文；未运行 Notebook）
 - **技术栈**: SmolAgents + HuggingFace + HyDE + Self-Query
 - **特色**: 查询重构+自查询策略+自评分机制，符合Corrective RAG理念
 
@@ -161,7 +161,7 @@ topic:
 
 #### Reflexion (NeurIPS 2023)
 - **论文**: https://arxiv.org/abs/2303.11366
-- **GitHub**: https://github.com/noahshinn024/reflexion
+- **GitHub**: https://github.com/noahshinn/reflexion （最近核验：2026-12-17，链接与 README）
 - **标题**: Language Agents with Verbal Reinforcement Learning
 - **核心贡献**: 基于语言反馈的强化学习框架，支撑反思型Agent设计
 
@@ -172,7 +172,6 @@ topic:
 
 #### REPLUG (2023.01)
 - **论文**: https://arxiv.org/abs/2301.12652
-- **GitHub**: https://github.com/swj0419/REPLUG
 - **标题**: Retrieval-Augmented Black-Box Language Models
 - **核心贡献**: 黑盒LLM检索增强，无需模型微调
 

@@ -361,7 +361,7 @@ AI自主完成AI研究全流程的方向，是RSI的核心应用场景，也被�
 
 - **关键结果**：8天迭代出7个改进版本，超越了团队2年人工调优的基线，被称为首个真实可复现的RSI实验证据
 
-- **工具地址**：[weco-cli GitHub](https://github.com/weco-ai/weco-cli)
+- **工具地址**：[weco-cli GitHub](https://github.com/WecoAI/weco-cli) **最近核验：2026-12-17（链接与 README；未运行示例）**
 
 
 #### Recuris
@@ -517,7 +517,7 @@ Sakana RSI Lab：[https://sakana.ai/rsi-lab-jp/](https://sakana.ai/rsi-lab-jp/)
 |项目|定位|链接|
 |---|---|---|
 |Recuris|长程任务专用RSI记忆进化框架|[GitHub](https://github.com/Gen-Verse/Recuris)|
-|weco-cli|AIDE²代码级自改进Agent的命令行工具|[GitHub](https://github.com/weco-ai/weco-cli)|
+|weco-cli|AIDE²代码级自改进Agent的命令行工具|[GitHub](https://github.com/WecoAI/weco-cli)|
 |ModelBest / ForgeTrain|OpenBMB出品，AI写预训练框架|—|
 
 ### 精选导航与清单
