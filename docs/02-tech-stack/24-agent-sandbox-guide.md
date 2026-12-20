@@ -36,7 +36,7 @@ Manus、E2B、LangChain、阿里 OpenSandbox...一整波沙箱技术在 2025 年
 
 先说说最火的这个。
 
-![image.png](https://raw.githubusercontent.com/adongwanai/Awesome-Awesome-LLMs/main/20260213000153416.png)
+![image.png](./assets/agent-sandbox/20260213000153416.png)
 
 ### 两周 18 万星
 
@@ -87,7 +87,7 @@ OpenClaw 给我们的启示不是"本地真好"，而是**本地 AI Agent 需要
 ## 为什么 2025-2026 是"沙箱元年"
 
 ### 1. Manus 的沙箱机制重回社区视野
-![image.png](https://raw.githubusercontent.com/adongwanai/Awesome-Awesome-LLMs/main/20260213000543532.png)
+![image.png](./assets/agent-sandbox/20260213000543532.png)
 
 
 [Manus](https://manus.im/) 做了个完全隔离的沙箱，基于 VM 级隔离，里面是完整的 Ubuntu 文件系统。
@@ -102,7 +102,7 @@ OpenClaw 给我们的启示不是"本地真好"，而是**本地 AI Agent 需要
 ### 2. 阿里开源 OpenSandbox
 
 2025 年阿里开源了 [OpenSandbox](https://github.com/alibaba/OpenSandbox)，定位是"面向 AI 应用场景的通用沙箱平台"。
-![image.png](https://raw.githubusercontent.com/adongwanai/Awesome-Awesome-LLMs/main/20260213000619537.png)
+![image.png](./assets/agent-sandbox/20260213000619537.png)
 
 四个特点值得关注：
 - 统一协议，标准化沙箱接口
@@ -115,7 +115,7 @@ OpenClaw 给我们的启示不是"本地真好"，而是**本地 AI Agent 需要
 ### 3. LangChain 发布 Deep Agents 沙箱集成
 
 2025 年 11 月，[LangChain 官方博客](https://www.blog.langchain.com/execute-code-with-sandboxes-for-deepagents/)宣布 Deep Agents 全面支持沙箱执行：
-![image.png](https://raw.githubusercontent.com/adongwanai/Awesome-Awesome-LLMs/main/20260213000646644.png)
+![image.png](./assets/agent-sandbox/20260213000646644.png)
 
 
 > "Sandboxes create isolation between the agent's execution environment and your host system"
@@ -141,7 +141,7 @@ LangChain 这波算是给了大家一个标准答案：Agent 框架应该怎么�
 ## Kimi K2.5：100 个 Agent 怎么隔离
 
 [月之暗面](https://www.moonshot.cn/) 在 2026 年 1 月发布的 Kimi K2.5 引入了多 Agent 集群能力。
-![image.png](https://raw.githubusercontent.com/adongwanai/Awesome-Awesome-LLMs/main/20260213000847834.png)
+![image.png](./assets/agent-sandbox/20260213000847834.png)
 
 ### 核心特性
 
@@ -172,7 +172,7 @@ LangChain 这波算是给了大家一个标准答案：Agent 框架应该怎么�
 - **优点**: 冷启动快，近 VM 级隔离强
 - **缺点**: 管理微VM 的复杂度和成本高于纯容器
 - **适用**: 生产环境想兼顾隔离和启动延迟
-![image.png](https://raw.githubusercontent.com/adongwanai/Awesome-Awesome-LLMs/main/20260213000943969.png)
+![image.png](./assets/agent-sandbox/20260213000943969.png)
 
 **我的体验**：E2B 的冷启动确实做得好，但微VM 的管理成本不容忽视。如果你的 QPS 不高，单实例成本会比容器方案高 2-3 倍。
 
@@ -185,7 +185,7 @@ LangChain 这波算是给了大家一个标准答案：Agent 框架应该怎么�
 - **优点**: 本地运行延迟极低、开源、易集成
 - **缺点**: 隔离强度不如 microVM，默认配置网络权限太宽松
 - **适用**: 本地开发、低延迟场景
-![image.png](https://raw.githubusercontent.com/adongwanai/Awesome-Awesome-LLMs/main/20260213001301876.png)
+![image.png](./assets/agent-sandbox/20260213001301876.png)
 
 **我的体验**：本地开发体验一流，但生产环境必须自己加 egress 规则。
 
@@ -197,7 +197,7 @@ LangChain 这波算是给了大家一个标准答案：Agent 框架应该怎么�
 - **定位**: 为 Deep Agents 提供远程沙箱执行环境
 - **特点**: 支持多种沙箱后端（Docker、E2B、自定义）
 - **适用**: 需要灵活切换沙箱后端的场景
-![image.png](https://raw.githubusercontent.com/adongwanai/Awesome-Awesome-LLMs/main/20260213001353375.png)
+![image.png](./assets/agent-sandbox/20260213001353375.png)
 
 ```python
 from langchain_deepagents import SandboxedAgent
@@ -222,7 +222,7 @@ result = agent.run("分析这个 CSV 文件")
 ---
 
 ### 5. Kubernetes SIG — Agent Sandbox
-![image.png](https://raw.githubusercontent.com/adongwanai/Awesome-Awesome-LLMs/main/20260213001447081.png)
+![image.png](./assets/agent-sandbox/20260213001447081.png)
 
 - **GitHub**: https://github.com/kubernetes-sigs/agent-sandbox
 - **定位**: K8s 原生沙箱管理方案
@@ -269,7 +269,7 @@ result = agent.run("分析这个 CSV 文件")
 
 根据我的实战经验，给个决策框架：
 
-![image.png](https://raw.githubusercontent.com/adongwanai/Awesome-Awesome-LLMs/main/20260213000004728.png)
+![image.png](./assets/agent-sandbox/20260213000004728.png)
 
 ```
 你的场景是什么？

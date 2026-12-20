@@ -33,6 +33,9 @@ jobs:
       - name: Check tracked content indexes
         run: python scripts/manage_content_catalog.py --check
 
+      - name: Image hosting checks
+        run: python tests/image_hosting.test.py
+
       - name: Generate deployment data
         run: python scripts/generate_resources.py
 
