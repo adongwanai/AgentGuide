@@ -327,7 +327,7 @@ Grader: "呃...这怎么判？" 🤔
 
 ## 3. 三种评分器的正确打开方式
 
-![image.png](https://raw.githubusercontent.com/adongwanai/Awesome-Awesome-LLMs/main/20260113014955931.png)
+![image.png](./assets/agent-evaluation/20260113014955931.png)
 
 
 ### 3.1 Code-based Grader：快准狠，但有点傻
@@ -393,7 +393,7 @@ assert abs(float(expected) - float(actual)) < 0.01  # ✅ 合理
 
 ### 3.2 Model-based Grader：灵活但需要驯服
 
-![image.png](https://raw.githubusercontent.com/adongwanai/Awesome-Awesome-LLMs/main/20260113015019503.png)
+![image.png](./assets/agent-evaluation/20260113015019503.png)
 
 
 **优点**：
@@ -546,7 +546,7 @@ def calibrate_llm_judge():
 
 ### 3.3 Human Grader：黄金标准，但烧钱
 
-![image.png](https://raw.githubusercontent.com/adongwanai/Awesome-Awesome-LLMs/main/20260113015038691.png)
+![image.png](./assets/agent-evaluation/20260113015038691.png)
 
 
 **优点**：
@@ -1519,7 +1519,7 @@ result = agent.run("写个冒泡排序")
 
 ### 5.2 两个核心指标：pass@k vs pass^k
 
-![image.png](https://raw.githubusercontent.com/adongwanai/Awesome-Awesome-LLMs/main/20260113015254197.png)
+![image.png](./assets/agent-evaluation/20260113015254197.png)
 
 
 #### pass@k（至少成功一次就行）
@@ -1732,7 +1732,7 @@ pass@5 = 0.96  # 但5个里总有1个对（96%）
 
 ## 6. 从零开始的八步路线图
 
-![image.png](https://raw.githubusercontent.com/adongwanai/Awesome-Awesome-LLMs/main/20260113015319789.png)
+![image.png](./assets/agent-evaluation/20260113015319789.png)
 
 
 很多团队不做评估的理由：
@@ -2017,7 +2017,7 @@ grader:
 
 ### Step 3：构建平衡问题集（防止偏执狂）
 
-![image.png](https://raw.githubusercontent.com/adongwanai/Awesome-Awesome-LLMs/main/20260113015335994.png)
+![image.png](./assets/agent-evaluation/20260113015335994.png)
 
 
 **反面教材：Web Search 的翻车**
