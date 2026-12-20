@@ -200,7 +200,7 @@ topic:
     
 - **[Tiny-GraphRAG](https://github.com/limafang/tiny-graphrag)** - 极简图RAG实现
     
-- **[DB-GPT GraphRAG](https://github.com/eosphoros-ai/DB-GPT/tree/main/dbgpt/storage/knowledge_graph)** - 仅需50%token的高效图RAG
+- **[DB-GPT GraphRAG](https://github.com/eosphoros-ai/DB-GPT/blob/main/docs/docs/application/graph_rag.md)** - 仅需50%token的高效图RAG **最近核验：2026-12-20（链接与文档正文；未运行示例）**
     
       
     

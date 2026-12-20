@@ -646,7 +646,7 @@ ZEP号称更满足企业内的需求，能够根据对话和Business Data来获�
 **发表时间**：2024年12月（2025年1月公开）
 **机构**：Google Research
 **论文链接**：https://arxiv.org/abs/2501.00663
-**GitHub**：https://github.com/lucidrains/titans-pytorch（非官方实现）
+**GitHub**：[lucidrains/titans-pytorch](https://github.com/lucidrains/titans-pytorch)（非官方实现）
 
 ![图片](https://github.com/lucidrains/titans-pytorch/blob/main/fig2.png?raw=true)
 

@@ -1467,7 +1467,7 @@ project/
 
 - [Prompt Improver](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/prompt-improver) - 优化提示
 - [GitHub CLI](https://cli.github.com) - gh 命令行工具
-- [Puppeteer MCP Server](https://github.com/modelcontextprotocol/servers/tree/main/src/puppeteer) - 浏览器自动化
+- [Puppeteer MCP Server](https://github.com/modelcontextprotocol/servers-archived/tree/main/src/puppeteer) - 浏览器自动化（官方已归档，仅供参考）
 - [Docker Dev Container](https://github.com/anthropics/claude-code/tree/main/.devcontainer) - 安全的容器环境
 
 ### 进阶阅读

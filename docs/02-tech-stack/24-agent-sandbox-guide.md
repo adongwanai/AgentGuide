@@ -180,7 +180,7 @@ LangChain 这波算是给了大家一个标准答案：Agent 框架应该怎么�
 
 ### 2. Anthropic — sandbox-runtime
 
-- **GitHub**: [https://github.com/anthropics/anthropic-quickstarts/tree/main/sandbox-runtime](https://github.com/anthropic-experimental/sandbox-runtime)
+- **GitHub**: [https://github.com/anthropics/sandbox-runtime](https://github.com/anthropics/sandbox-runtime)
 - **定位**: OS 原生隔离（Linux 用 bubblewrap，macOS 用 sandbox-exec）
 - **优点**: 本地运行延迟极低、开源、易集成
 - **缺点**: 隔离强度不如 microVM，默认配置网络权限太宽松

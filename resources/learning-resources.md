@@ -173,7 +173,7 @@ topic:
     - **评价**：聚焦前沿基础模型，适合研究者。
 - **台湾大学 Introduction to Generative AI (2024)**
     - **讲者**：李宏毅
-    - **链接**：https://speech.ee.ntu.edu.tw/~hylee/genai/2024 spring.php
+    - **链接**：https://speech.ee.ntu.edu.tw/~hylee/genai/2024-spring.php （最近核验：2026-12-20，链接与课程页）
     - **评价**：内容生动，适合中级学习者了解生成式AI。
 - **密歇根大学 LLMs and Transformers (2024)**
     - **链接**：https://www.ambujtewari.com/LLM-fall2024/
@@ -381,7 +381,7 @@ topic:
 1. **理论梳理**：重温《Geoffrey Hinton - Representing Part-Whole Hierarchies》（1天），理解Transformer局限性。
 2. **RAG巩固**：学习《Douwe Kiela - Retrieval Augmented Language Models》和《Knowledge Graphs for RAG》（1-2周）。
 3. **中文视角**：复习《清华大学NLP公开课》，梳理本地化应用（1周）。
-4. **前沿跟踪**：关注CS25 V5最新讲座（https://web.stanford.edu/class/cs25/），了解2025年进展。
+4. **前沿跟踪**：关注CS25 V5最新讲座（[Stanford CS25](https://web.stanford.edu/class/cs25/)），了解2025年进展。
 
 ### 其他建议
 

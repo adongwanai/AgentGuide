@@ -32,6 +32,27 @@ topic:
 | [Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) | 2026-11-05 | 原 engineering 地址重定向至 research；已阅读文章定位及更新提示；保留设计原则，2024 年的工具示例需参考当前文档 |
 | [Vibe Coding 专栏](https://adongwanai.github.io/vibecoding/) | 2026-11-05 | 链接、首页与课程目录；免费基础课和 Premium 项目分开呈现；未核验付费内容 |
 
+## 失效外链批量修正（2026-12-20）
+
+对全仓库 Markdown 中的外部链接逐个请求（`curl -L`，GitHub 仓库另用 `gh api` 确认），下表是原地址返回 404 或格式错误、且能找到同一资源当前地址的条目。无法确定替代地址的条目（Engramic、Gurubase、Liquid Index、Embedchain、Azure GPT-RAG Agentic、LlamaCloud Demo 等）没有改动，留待维护者决定删除或替换。新地址都打开核对了页面或 README；没有安装或运行示例。
+
+| 资源 / 上游依据 | 最近核验 | 范围与适用限制 |
+| --- | --- | --- |
+| [DB-GPT Graph RAG 文档](https://github.com/eosphoros-ai/DB-GPT/blob/main/docs/docs/application/graph_rag.md) | 2026-12-20 | 链接与正文；原链接的 `dbgpt/storage/knowledge_graph` 目录已拆到 `packages/` 下的多个包，改链到官方 Graph RAG 说明；用于 [RAG 开源项目](./rag/projects.md) |
+| [Google Workspace with Gemini Prompt Guide](https://workspace.google.com/learning/content/gemini-prompt-guide) | 2026-12-20 | 链接与页面；原 PDF 地址 404，官方页面提供最新版下载；用于 [官方指南汇总](./agent/official-guides.md)（[Agent 框架](./agent/frameworks.md) 中的同一地址在 #178 修改的范围内，留待合并后再改） |
+| [ToolBench（ToolLLM）](https://github.com/OpenBMB/ToolBench) | 2026-12-20 | 链接与 README；原写作 `OpenBMB/ToolLLM` 为 404，ToolLLM 论文（ICLR 2024）的官方代码在 ToolBench；用于 [工具清单](./tools.md)、[Agent 资源](./agent/README.md) |
+| [李宏毅 GenAI 2024](https://speech.ee.ntu.edu.tw/~hylee/genai/2024-spring.php) | 2026-12-20 | 链接与课程页；原地址中间是空格（`2024 spring.php`），应为连字符；用于 [学习资源](./learning-resources.md) |
+| [PPStructure 文档](https://github.com/PaddlePaddle/PaddleOCR/blob/main/docs/version2.x/ppstructure/overview.md) | 2026-12-20 | 链接与正文；同一篇文档移到 `docs/version2.x/`，PaddleOCR 3.x 已改为 PP-StructureV3；用于 [文档解析](./rag/document-parsing.md) |
+| [LiteLLM Caching](https://docs.litellm.ai/docs/caching/all_caches) | 2026-12-20 | 链接与正文；原 `/docs/caching` 404；用于 [开发岗路线](../docs/05-roadmaps/learning-roadmap-development.md) |
+| [Prompting Guide: ReAct](https://www.promptingguide.ai/techniques/react) | 2026-12-20 | 链接与正文；原 `/research/react` 404；用于 [算法岗路线](../docs/05-roadmaps/learning-roadmap-algorithm.md) |
+| [Reflexion 官方实现](https://github.com/noahshinn/reflexion) | 2026-12-20 | 链接与 README；原链接指向的 `ALGORITHM.md` 在仓库中不存在，改链到仓库本身，标签由“官方伪代码”改为“官方实现”；用于 [算法岗路线](../docs/05-roadmaps/learning-roadmap-algorithm.md) |
+| [ACL 官方 LaTeX 模板](https://github.com/acl-org/acl-style-files) | 2026-12-20 | 链接与 README；原 Overleaf ACL 2023 模板页 404，改为 ACL 官方维护的模板仓库；用于 [算法岗路线](../docs/05-roadmaps/learning-roadmap-algorithm.md) |
+| [A2A Protocol Specification](https://a2a-protocol.org/latest/specification/) | 2026-12-20 | 链接与正文；原 `google-a2a.github.io` 404，A2A 已迁到 a2a-protocol.org；用于 [2026 求职路线](../docs/05-roadmaps/agent-job-ready-roadmap-2026.md) |
+| [sandbox-runtime](https://github.com/anthropics/sandbox-runtime) | 2026-12-20 | 链接与 README；链接文字写的 `anthropic-quickstarts/tree/main/sandbox-runtime` 为 404，实际链接原指 `anthropic-experimental/sandbox-runtime`（已重定向到 `anthropics/sandbox-runtime`），两者统一为当前地址；用于 [Agent 沙盒指南](../docs/02-tech-stack/24-agent-sandbox-guide.md) |
+| [Puppeteer MCP Server（已归档）](https://github.com/modelcontextprotocol/servers-archived/tree/main/src/puppeteer) | 2026-12-20 | 链接与 README；官方已把 Puppeteer server 移入归档仓库 `servers-archived`，不再维护，正文已标注；用于 [Claude Code 最佳实践](../docs/02-tech-stack/17-claude-code-best-practices.md) |
+
+另有三类不改上游的修正：两条路线图里写作 `WangRongsheng/awesome-LLM-resources/tree/main/docs/04-interview`、`.../resources/agent/papers/agent_memory`、`.../agent_rl` 的链接，在该仓库里不存在，路径与本仓库目录一致，改为本仓库内链接；`titans-pytorch（非官方实现）` 与 `cs25/），了解…` 两处裸地址后面紧跟中文标点，GitHub 会把中文一起识别进链接导致 404，改为 Markdown 链接。
+
 ## 综合教程与课程
 
 以下课程继续作为相应主题的学习参考；目录与定位核验不表示旧版 Notebook 能直接在最新依赖下运行。

@@ -164,7 +164,7 @@ topic:
 
 ### 3. ToolLLM ⭐⭐⭐⭐
 
-- **链接**：https://github.com/OpenBMB/ToolLLM
+- **链接**：https://github.com/OpenBMB/ToolBench （ToolLLM 论文的官方仓库；最近核验：2026-12-20，链接与 README）
 - **简介**：工具学习的 LLM 训练
 - **适合场景**：训练专门的工具调用模型
 

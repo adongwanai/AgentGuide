@@ -146,7 +146,7 @@ topic:
 
 ### 1. Gemini for Google Workspace Prompting Guide
 
-**链接**：https://services.google.com/fh/files/misc/gemini-for-google-workspace-prompting-guide-101.pdf
+**链接**：https://workspace.google.com/learning/content/gemini-prompt-guide （官方页面，提供最新版 PDF 下载；最近核验：2026-12-20，链接与页面内容）
 
 **内容概述**：Google 官方发布的、面向 Gemini 模型的 Prompt Engineering 指南（PDF）。
 
