@@ -478,7 +478,7 @@ PPO 优化目标：最大化 reward_model(输出) 的分数
 ```
 
 **数据构造（SPM 格式）：**
-```python
+```text
 # 从完整代码中随机选一段进行掩码
 original = "完整代码..."
 prefix = 掩码前的部分
@@ -761,7 +761,7 @@ DPO loss 同时要求：
 ```
 
 **两个修复方案：**
-```python
+```text
 # 修复1：mask 掉共享前缀的 loss
 loss = dpo_loss(chosen, rejected, mask_shared_tokens=True)
 

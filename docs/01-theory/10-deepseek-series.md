@@ -2149,7 +2149,7 @@ Expert Parallel（专家并行）模式下：
 ```
 
 **Compute Quota解法：**
-```python
+```text
 def build_batch_with_quota(waiting_requests, quota=300ms):
     batch = []
     total_estimated_time = 0
