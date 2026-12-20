@@ -40,6 +40,7 @@ topic:
 | [一口气读完Agent Memory的21篇论文：从理论到实践的完整指南](<./agent/papers/agent_memory/一口气读完agent memory的21篇核心论文.md>) | 论文清单 | 已发布 | 进阶 | Agent、科研、记忆 |
 | [引言](./agent/papers/agent_rl/Agent➕RL开源项目汇总.md) | 论文清单 | 已发布 | 进阶 | Agent、科研、项目实战 |
 | [Agent RL Papers](./agent/papers/agent_rl/README.md) | 入口页 | 已发布 | 通用 | Agent、科研 |
+| [Data Synthesis Papers](./agent/papers/data_synthesis/README.md) | 入口页 | 已发布 | 通用 | Agent、科研 |
 | [Agent Papers](./agent/papers/README.md) | 入口页 | 已发布 | 通用 | Agent、科研 |
 | [Awesome Agent - AI Agent 开发核心资源](./agent/README.md) | 入口页 | 已发布 | 通用 | Agent、框架工具 |
 | [分类整理](./learning-resources.md) | 资源清单 | 已发布 | 通用 | Agent、RAG、框架工具 |
@@ -53,6 +54,8 @@ topic:
 | [文档解析工具精选](./rag/document-parsing.md) | 资源清单 | 已发布 | 通用 | RAG、多模态、框架工具 |
 | [目录](./rag/papers/agentic_rag/agentic_rag.md) | 论文清单 | 已发布 | 进阶 | RAG、科研 |
 | [Agentic RAG 论文汇总](./rag/papers/agentic_rag/README.md) | 入口页 | 已发布 | 通用 | RAG、科研、Agent |
+| [GraphRAG Papers](./rag/papers/graphrag/README.md) | 入口页 | 已发布 | 通用 | RAG、科研、面试求职 |
+| [Multimodal RAG Papers](./rag/papers/multimodal_rag/README.md) | 入口页 | 已发布 | 通用 | RAG、科研、多模态 |
 | [RAG Papers](./rag/papers/README.md) | 入口页 | 已发布 | 通用 | RAG、科研 |
 | [🔥 2025年最全RAG知识库项目汇总 \| 从入门到精通的150+开源项目清单](./rag/projects.md) | 资源清单 | 已发布 | 通用 | RAG、项目实战 |
 | [RAG 资源总览](./rag/README.md) | 入口页 | 已发布 | 通用 | RAG、框架工具 |
