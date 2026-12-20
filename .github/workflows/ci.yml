@@ -48,6 +48,9 @@ jobs:
       - name: Repository automation checks
         run: python tests/repository_automation.test.py
 
+      - name: Resume storytelling example checks
+        run: python tests/resume_storytelling_check.test.py
+
       - name: Upload generated deployment data
         uses: actions/upload-artifact@v7
         with:

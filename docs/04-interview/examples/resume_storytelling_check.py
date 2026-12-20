@@ -145,7 +145,11 @@ def print_result(result: CheckResult) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--mode", choices=("resume", "story"), required=True)
-    parser.add_argument("--text", default="")
+    parser.add_argument(
+        "--text",
+        default=None,
+        help="要检查的文本；不传时使用内置示例演示输出格式",
+    )
     args = parser.parse_args()
 
     demo_resume = (
@@ -162,7 +166,14 @@ def main() -> None:
         "复盘时发现部分失败来自权限文档缺失，下一步会加入权限过滤和在线反馈。"
     )
 
-    text = args.text.strip() or (demo_resume if args.mode == "resume" else demo_story)
+    if args.text is None:
+        # 只有完全没传 --text 时才用示例；传了空内容要报错，避免空输入被示例的满分掩盖。
+        text = demo_resume if args.mode == "resume" else demo_story
+        print("note: 未传入 --text，以下是内置示例的检查结果")
+    else:
+        text = args.text.strip()
+        if not text:
+            parser.error("--text 不能为空；不传 --text 可查看内置示例")
     result = check_resume_bullet(text) if args.mode == "resume" else check_project_story(text)
     print_result(result)
 

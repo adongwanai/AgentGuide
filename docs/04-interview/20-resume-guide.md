@@ -205,9 +205,15 @@ RAG 系统：Milvus、FAISS、BGE Embedding、Reranker、GraphRAG
 
 ```bash
 cd AgentGuide
+# 不传 --text：查看内置示例的检查结果，了解输出格式
 python docs/04-interview/examples/resume_storytelling_check.py --mode resume
 python docs/04-interview/examples/resume_storytelling_check.py --mode story
+
+# 检查你自己的简历 bullet 或项目讲述
+python docs/04-interview/examples/resume_storytelling_check.py --mode resume --text "你的项目 bullet"
 ```
+
+`--text` 传入空内容会直接报错，而不是回退到示例。
 
 这个脚本不会替你写简历，但可以帮你发现三类问题：
 

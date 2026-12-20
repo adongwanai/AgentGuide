@@ -228,7 +228,8 @@ query decomposition 对多跳问题贡献更明显。
 
 ```bash
 cd AgentGuide
-python docs/04-interview/examples/resume_storytelling_check.py --mode story
+# 不传 --text 时检查内置示例；检查自己的讲述稿请用 --text 传入
+python docs/04-interview/examples/resume_storytelling_check.py --mode story --text "你的项目讲述"
 ```
 
 ### 你可以用它检查什么
