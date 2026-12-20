@@ -163,7 +163,7 @@ while True:
 
 ## 工具结果回灌的协议化
 
-```python
+```text
 messagesForQuery = getMessagesAfterCompactBoundary(messages)
 assistantMessages = streamModel(normalize(messagesForQuery))
 toolUseBlocks = collectToolUses(assistantMessages)
@@ -222,7 +222,7 @@ const TOOL_DEFAULTS = {
 
 ## 权限拒绝也被纳入统一协议
 
-```python
+```text
 if permissionDecision.behavior !== 'allow':
     return rejectAsToolResult()  # 拒绝也被包装成标准 tool_result
 ```

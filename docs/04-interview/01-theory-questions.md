@@ -107,7 +107,7 @@ topic:
 2. **两种主流实现方式**
 
 **方式一:Sinusoidal Position Encoding(正弦位置编码)**
-```python
+```text
 PE(pos, 2i) = sin(pos / 10000^(2i/d_model))
 PE(pos, 2i+1) = cos(pos / 10000^(2i/d_model))
 ```
@@ -451,7 +451,7 @@ LLM 每次生成一个 token,如何从词表中选择下一个token?这就是解
 
 **5. 组合策略**
 实际应用中常常组合使用:
-```python
+```text
 # Top-P + Temperature
 P(token) = softmax(logits / temperature)
 # temperature > 1: 增加随机性
@@ -709,7 +709,7 @@ Loss = MSE(y, ŷ) + λ Σ(w_i)²
 **深度学习中的应用**:
 - **Weight Decay**(权重衰减)本质就是L2正则化
 - AdamW优化器:将权重衰减与梯度解耦
-```python
+```text
 w = w - lr * grad - lr * lambda * w  # Weight Decay
 ```
 
@@ -828,7 +828,7 @@ w = w - lr * grad - lr * lambda * w  # Weight Decay
 激活函数在LLM中主要用于FFN(Feed-Forward Network)层。
 
 **1. Transformer FFN结构**
-```python
+```text
 FFN(x) = activation(x W1 + b1) W2 + b2
 ```
 
@@ -910,12 +910,12 @@ GeGLU(x) = GELU(x W1) ⊙ (x W2)
 **5. FFN的演进**
 
 **标准FFN**:
-```python
+```text
 FFN(x) = GELU(xW1)W2
 ```
 
 **GLU-based FFN**(参数量增加50%):
-```python
+```text
 FFN(x) = (Swish(xW1) ⊙ xW2) W3
 ```
 

@@ -857,7 +857,7 @@ python -m src.start_task -a
 python -m src.assigner
 ```
 
-```python
+```yaml
 # 自定义 Agent 接入
 # configs/agents/my_agent.yaml
 agent:

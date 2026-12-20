@@ -106,7 +106,7 @@ Pre-Norm（Qwen选择）：每层操作前先归一化
 
 **RMSNorm vs LayerNorm：**
 
-```python
+```text
 # LayerNorm（完整版）
 mean = x.mean()
 var  = x.var()
@@ -164,7 +164,7 @@ cos(mθ) × cos(nθ) + sin(mθ) × sin(nθ) = cos((m-n)θ)
 
 **实现方式**：每两个维度一组进行旋转，不同维度用不同的 θ：
 
-```python
+```text
 θ_i = 10000^(-2i/d)
 # 低维度：θ大 → 旋转快 → 捕捉短距离关系（类比秒针）
 # 高维度：θ小 → 旋转慢 → 捕捉长距离关系（类比时针）
@@ -194,7 +194,7 @@ bias 提供固定的"基准值"（锚点）
 
 **NTK 的本质**：修改 RoPE 底数，让所有维度"转慢一点"，防止高频混叠。
 
-```python
+```text
 # 原始 RoPE
 θ_i = 10000 ^ (-2i/d)
 
@@ -602,7 +602,7 @@ RLHF 对齐后：78分  ← 这7分就是"对齐税"
 
 **KL 惩罚（传统方法）**：
 
-```python
+```text
 reward = rm_score(response) - β * KL(policy || ref_policy)
 # KL散度衡量当前策略vs原始SFT模型的差异
 # 问题：RM梯度方向和KL梯度方向冲突时，互相抵消，训练混乱
@@ -712,7 +712,7 @@ good_response = model.generate(prompt=f"""
 
 **ABF 技术**：将 RoPE 基础频率从 10000 提升到 1,000,000
 
-```python
+```text
 # 原始 RoPE
 θ_i = 10000 ^ (-2i/d)
 
@@ -878,7 +878,7 @@ self.q_proj = nn.Linear(..., bias=config.attention_bias)
 
 #### Sliding Window 判断逻辑移到初始化阶段
 
-```python
+```text
 # Qwen2：检查逻辑在 forward 中（每次推理都判断）
 def forward(self, ...):
     sliding_window = None
@@ -1225,7 +1225,7 @@ position_ids 的 shape：(3, B, L)
 
 **文本token的特殊处理**：
 
-```python
+```text
 # 文本token设置：
 t = 序列位置（0,1,2,3...）  # 保留1D顺序信息
 h = 0                        # 固定常数
@@ -1520,7 +1520,7 @@ MTP → 投机采样 → 异步RL加速（Rollout生成更快，Replay Queue填�
 
 **敏感层保护机制（运行时监控）**：
 
-```python
+```text
 # 每N步检测各层激活值的绝对最大值（amax）
 amax = max(|activation|)
 

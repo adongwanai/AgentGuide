@@ -272,7 +272,7 @@ Alignment Tax = Goodhart's Law 在"推理能力"上的发病：
 
 **不是所有 token 都参与 Loss 计算！**
 
-```python
+```text
 input_ids: [SYSTEM tokens, USER tokens, ASSISTANT tokens]
 labels:    [-100,          -100,         ASSISTANT tokens]
 
@@ -2033,7 +2033,7 @@ advantage_i = r_i - mean(r_1, ..., r_G)
 
 ### GRPO 伪代码
 
-```python
+```text
 for 每个问题 x:
     # 生成 G 个回答（G 通常取 8~16）
     responses = [Actor采样() for _ in range(G)]
@@ -2287,7 +2287,7 @@ G=4，3 对 1 错：错的 advantage ≈ -1.8
 全对/全错 → advantage 全 0（显性梯度真空）；但"8 个回答里 7 个几乎一样"→ 隐性梯度真空。
 
 **Dr.GRPO 修正（比 DAPO 更精细）：** 不只判断"全对/全错"，计算 advantage 的方差：
-```python
+```text
 if var(advantage) < threshold:
     # 梯度信号无效，丢弃
 ```
@@ -5468,7 +5468,7 @@ VLM SFT 数据覆盖七种核心任务类型，从简单到复杂依次为：
 
 VLM SFT 的核心特殊性在于**图像视觉 token 不参与 Loss 计算**：
 
-```python
+```text
 # VLM SFT 的特殊之处：图像视觉 token 不参与 Loss
 
 input_ids = [SYSTEM, USER, <image_tokens>, question, ASSISTANT, answer]
