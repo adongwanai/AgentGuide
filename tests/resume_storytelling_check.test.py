@@ -17,6 +17,9 @@ def load_module():
     spec = importlib.util.spec_from_file_location("resume_storytelling_check", SCRIPT)
     module = importlib.util.module_from_spec(spec)
     assert spec.loader is not None
+    # dataclasses looks the module up in sys.modules while processing the
+    # class (Python 3.11 with postponed annotations), so register it first.
+    sys.modules[spec.name] = module
     spec.loader.exec_module(module)
     return module
 
