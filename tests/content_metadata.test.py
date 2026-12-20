@@ -39,9 +39,6 @@ EXPECTED_BACKLOG = {
     "docs/02-tech-stack/build-your-agent-framework.md",
     "docs/03-practice/02-high-availability-rag.md",
     "docs/03-practice/04-graduation-project.md",
-    "resources/agent/papers/data_synthesis/README.md",
-    "resources/rag/papers/graphrag/README.md",
-    "resources/rag/papers/multimodal_rag/README.md",
 }
 
 EXPECTED_ARCHIVED = {
