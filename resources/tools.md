@@ -164,7 +164,7 @@ topic:
 **工具调用**：
 - **ToolBench**：https://github.com/OpenBMB/ToolBench
 - **Gorilla**：https://github.com/ShishirPatil/gorilla
-- **ToolLLM**：https://github.com/OpenBMB/ToolLLM
+- **ToolLLM**：https://github.com/OpenBMB/ToolBench （ToolLLM 论文的官方仓库；最近核验：2026-12-20，链接与 README）
 
 **记忆模块**：
 - **Mem0** ⭐：https://github.com/mem0ai/mem0

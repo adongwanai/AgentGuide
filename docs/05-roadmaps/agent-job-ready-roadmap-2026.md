@@ -186,7 +186,7 @@ while True:
 
 - [Claude Code Skills](https://code.claude.com/docs/en/skills)
 - [Model Context Protocol](https://modelcontextprotocol.io/)
-- [Agent2Agent Protocol](https://google-a2a.github.io/A2A/specification/)
+- [Agent2Agent Protocol](https://a2a-protocol.org/latest/specification/)
 
 **产出物**：一个可复用 Skill，例如 code-review、research-report、pdf-extraction 或 release-note-writer。
 

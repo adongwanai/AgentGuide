@@ -81,7 +81,7 @@ Pipeline 式方案通常将文档解析分解为文本识别、布局分析、�
         
 - **适用场景**: 表格密集型文档（如财务报表）、多语言文档处理。
     
-- **参考**: [PPStructure 文档](https://github.com/PaddlePaddle/PaddleOCR/blob/main/docs/ppstructure/overview.md)
+- **参考**: [PPStructure 文档](https://github.com/PaddlePaddle/PaddleOCR/blob/main/docs/version2.x/ppstructure/overview.md)
     
 
   
