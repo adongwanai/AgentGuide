@@ -69,3 +69,9 @@ topic:
 
 - 2026-11-05：建立首批逐项核验日期，范围包括链接、资源定位及上表官方 API 文档。没有把构建通过、HTTP 成功或上游自报成绩记作示例运行通过。
 - 2026-11-05：工程路线移除 LLM Cookbook 的两处推荐，替换旧版 LangChain quickstart、Agent、工具、SQL、memory、错误处理及异步/批量调用入口，更新对应学习目标。
+
+## MCP 课程中的接口示例
+
+| 资源 / 上游依据 | 最近核验 | 范围与适用限制 |
+| --- | --- | --- |
+| [图像生成参数](https://docs.acedata.cloud/en/guides/openai/openai_images_generations) | 2026-12-21 | 核对官方参数 n 和 size；教程运行的是离线权限判断示例。 |
