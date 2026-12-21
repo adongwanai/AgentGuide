@@ -25,7 +25,7 @@ topic:
 | :---: | :--- | :--- | :--- | :--- |
 | **第一章** | 数据质量基本功（预训练语料） | 怎么过滤、去重、打质量分、去污染 | FineWeb、DCLM | 1 GB 语料跑完一遍清洗管线 |
 | **第二章** | SFT / 指令数据合成 | 合成数据怎么做到又多样又正确 | Tülu 3、OpenThoughts | 一条“采样 → 生成 → judge 过滤”管线 |
-| **第三章** | 推理与 RL 数据 | 怎么造可验证的题、怎么控难度、开放任务怎么给 reward | DeepSeek-R1、Rubrics as Rewards | 按 pass@k 分好难度的 RL 题库 |
+| **第三章** | 推理与 RL 数据 | 怎么造可验证的题、怎么控难度、开放任务怎么给 reward | DeepSeek-R1、Rubrics as Rewards | 按采样正确率分好难度的 RL 题库 |
 | **第四章** | Agent 数据：工具调用与环境合成 | 怎么批量造可执行、可验证的环境 | EnvScaler、Agent World Model | 1 个带 verifier 的工具环境 |
 | **第五章** | Coding agent 数据 | SWE / Terminal 环境、自博弈出题、防 reward hacking、RSI | Nemotron-Terminal、Self-play SWE-RL | 最简 bug injector + 一次 hacking 审计 |
 
@@ -62,7 +62,7 @@ topic:
 1. **先定评测，再造数据。** 准备一个 held-out、能自动判分、和目标能力对齐的小评测集。每批新数据都用小模型训一遍、跑一遍消融；没有评测的数据工程等于盲调。
 2. **能验证就不靠 judge。** 信号可靠性从高到低：执行结果 / 单元测试 / 规则校验 > 和参考答案比对 > LLM-as-judge。judge 只用于排序和兜底，并且要定期和人工标注对一次。
 3. **多样性来自采样空间，不来自温度。** 先设计 taxonomy（领域 × 技能 × 难度）、persona、真实种子文档、真实仓库或 API，再往下生成。调高温度只会多出噪声。
-4. **管理难度分布。** 用目标模型跑 pass@k 分桶：全对的题太简单，全错的题先怀疑题目本身有错。RL 阶段最有价值的是中间那一段。
+4. **管理难度分布。** 用目标模型对每道题多次采样，按正确率分桶：全对的题太简单，全错的题先怀疑题目本身有错。RL 阶段最有价值的是中间那一段。
 5. **去重和去污染必做。** 文档级用 MinHash，语义级用 embedding；对所有评测集做 n-gram 和语义去污染。评测集一更新，去污染就要跟着重做。
 6. **合成数据要和真实数据混用。** 纯合成、多轮自我迭代容易出现 model collapse；保留真实数据作为锚点，并且多用几个 teacher。
 7. **全程可追溯。** 每条数据记录来源、生成模型、prompt 版本、verifier 版本和过滤原因，出问题才能回溯到具体环节。
@@ -98,7 +98,7 @@ topic:
   ],
   "source": {"type": "synthetic", "seed": "math/sequence/easy", "persona": "p-0042"},
   "generator": {"model": "Qwen3-32B", "prompt_version": "gen-v3", "temperature": 0.8},
-  "verification": {"method": "math-verify", "verifier_version": "v1", "passed": true, "pass_at_8": 0.375},
+  "verification": {"method": "math-verify", "verifier_version": "v1", "passed": true, "num_samples": 8, "num_correct": 3, "sample_accuracy": 0.375, "pass_at_8": 1},
   "quality": {"judge_score": 8, "dedup_cluster": "c-88231", "decontam": "clean"},
   "license": "apache-2.0",
   "created_at": "2026-12-13"
@@ -109,7 +109,7 @@ topic:
 | :---: | :--- |
 | `source` | 知道是哪个种子、哪个 persona 生成的，统计多样性和排查偏差都靠它 |
 | `generator` | 换模型、改 prompt 后能对比前后两版数据 |
-| `verification` | 记录用什么验证、结果如何；pass_at_8 后面分难度时直接用 |
+| `verification` | 记录用什么验证、结果如何；后面用 `sample_accuracy` 分难度 |
 | `quality` | judge 分数、去重簇编号、去污染结果，用来解释“为什么留下” |
 | `license` | 公开发布前必查，teacher 条款不允许蒸馏的数据要单独标出来 |
 
@@ -317,9 +317,11 @@ if __name__ == "__main__":
 > [!TIP]
 > **跑完先看三个数：** 每个 domain × skill 组合各保留了多少条（看覆盖是否均匀）、judge 分数分布（全是 9 分说明 judge 太松）、丢弃原因占比（拒答多说明题目触发了安全策略，要改出题 prompt）。
 
-### 配方 3：RL 题库（pass@k 分难度）与开放任务的 rubric
+### 配方 3：RL 题库（按采样正确率分难度）与开放任务的 rubric
 
-**A. 可验证题目：用目标模型分难度。** 每道题用要训练的那个模型采 k 次，用 math-verify 判对错，按通过率分三桶。全错的题不要直接丢，先人工看，很多是题目或标准答案本身有错。
+**A. 可验证题目：用目标模型分难度。** 每道题用要训练的那个模型采 k 次，用 math-verify 判对错，按采样正确率分三桶。全错的题不要直接丢，先人工看，很多是题目或标准答案本身有错。
+
+别把采样正确率和 pass@k 混在一起。以每题只采 8 次为例，答对 3 次和答对 8 次的采样正确率分别是 `3/8` 和 `8/8`，前者进 RL 桶，后者进全对桶。但这两题都至少答对了一次，对 pass@8 的贡献都是 1。把每道题的这个 0/1 标记取平均，才是这批题的 pass@8。
 
 ```python
 """用法：python difficulty.py problems.jsonl Qwen/Qwen3-8B 8
@@ -356,8 +358,15 @@ def main(path, model, k, sampler=sample):
     with open("rl_pool.jsonl", "w", encoding="utf8") as f_rl, \
          open("needs_review.jsonl", "w", encoding="utf8") as f_rev:
         for p, comps in zip(problems, completions):
-            rate = sum(is_correct(p["answer"], c) for c in comps) / len(comps)
-            p["verification"] = {"method": "math-verify", f"pass_at_{k}": rate}
+            num_correct = sum(is_correct(p["answer"], completion) for completion in comps)
+            rate = num_correct / len(comps)
+            p["verification"] = {
+                "method": "math-verify",
+                "num_samples": len(comps),
+                "num_correct": num_correct,
+                "sample_accuracy": rate,
+                f"pass_at_{len(comps)}": int(num_correct > 0),
+            }
             b = bucket(rate)
             stats[b] = stats.get(b, 0) + 1
             if b == "rl":
@@ -884,13 +893,13 @@ if __name__ == "__main__":
 
 1. **题目来源**：竞赛题、教材习题、合成题。答案必须能解析（数值、表达式、选项），解析不了的题先改写或丢掉。
 2. **答案校验**：用 [Math-Verify](https://github.com/huggingface/Math-Verify) 之类的工具做符号等价判断，不要只做字符串匹配。
-3. **难度分桶**：用目标模型跑 pass@8，0/8 的题先人工查是不是题目错了，8/8 的题留给 SFT 或丢掉，剩下的进 RL。
+3. **难度分桶**：用目标模型每题采样 8 次，0/8 的题先人工查是不是题目错了，8/8 的题留给 SFT 或丢掉，剩下的进 RL。
 4. **开放任务的 rubric**：用强模型 + 参考答案为每道题生成 5–10 条检查项，人工抽检 rubric 本身；rubric 写得含糊，reward 就会有噪声。
 5. **防 hacking**：检查答案格式是否被钻空子（比如输出多个答案），监控回答长度和 reward 的相关性，定期拿对抗样本测一次 judge。
 
 ### 动手
 
-- [ ] 拿 5000 道数学题，用 vLLM 跑 pass@8，按通过率分桶，输出一个 RL 题库
+- [ ] 拿 5000 道数学题，用 vLLM 每题采样 8 次，按采样正确率分桶，输出一个 RL 题库
 - [ ] 用 Math-Verify 重新校验答案，统计字符串匹配漏判了多少
 - [ ] 选 100 道开放问答题各写一份 rubric，比较 rubric 打分和直接打分的一致性
 
@@ -1021,7 +1030,7 @@ if __name__ == "__main__":
 | **人工审过的题也有错** | 题目描述模糊、测试范围不对 | 持续 QA：模型变强后会碰到以前没人碰过的题目问题，要定期回看 | [Terminal-Bench 2.1](https://snorkel.ai/terminal-bench-2-1)（修了 89 题中的 28 题）、[SWE-Bench Pro Verified](https://arxiv.org/abs/2609.08149) |
 | **reward hacking** | 改测试、伪造测试输出、编造没跑过的检查 | 测试文件只读、用隐藏测试；命令签名；训练中定期审计轨迹 | [SpecBench](https://arxiv.org/abs/2605.21384)、[Signed RL Environments](https://arxiv.org/abs/2611.39532)、[MiMo-V2.6 §4.2](https://arxiv.org/abs/2610.11959) |
 | **多样性不足** | 任务集中在少数领域、少数模式 | taxonomy + persona + 多 teacher；以技能为单元合成 | [Persona Hub](https://arxiv.org/abs/2406.20094)、[Terminal-World](https://arxiv.org/abs/2605.20876) |
-| **难度失衡** | 大部分题全对或全错，RL 信号很弱 | pass@k 离线分桶；训练中动态采样；self-play 自适应出题 | [DAPO](https://arxiv.org/abs/2503.14476)、[SWE-growth](https://arxiv.org/abs/2611.23876) |
+| **难度失衡** | 大部分题全对或全错，RL 信号很弱 | 按采样正确率离线分桶；训练中动态采样；self-play 自适应出题 | [DAPO](https://arxiv.org/abs/2503.14476)、[SWE-growth](https://arxiv.org/abs/2611.23876) |
 | **评测污染** | 榜单分数涨了，真实能力没涨 | n-gram + 语义去污染；改用原创题或按时间切分的评测 | [OpenAI 弃用 SWE-bench Verified](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/)、[DeepSWE](https://epoch.ai/benchmarks/deepswe) |
 | **成本太高** | 每个环境一个容器，每次评估都要跑全量 | 软验证、无 Docker 环境、用 judge 预筛再跑真实评测 | [SERA](https://arxiv.org/abs/2601.20789)、[SWE-World](https://arxiv.org/abs/2602.03419)、[SIFT](https://arxiv.org/abs/2609.19526) |
 | **合成数据坍缩** | 风格趋同、长尾能力下降 | 混入真实数据、多源 teacher、改写时做忠实度约束 | [RePro](https://arxiv.org/abs/2510.10681)、[合成数据质量评估综述](https://arxiv.org/abs/2601.17717) |
