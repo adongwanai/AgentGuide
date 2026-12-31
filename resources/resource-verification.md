@@ -65,7 +65,14 @@ topic:
 | [LangChain v1 Migration](https://docs.langchain.com/oss/python/migrate/langchain-v1) | 2026-11-05 | `create_agent` 与 middleware；旧组件迁入 `langchain-classic` 的范围 |
 | [LangSmith Observability](https://docs.langchain.com/langsmith/observability) | 2026-11-05 | 执行轨迹、调试和可观测性入口 |
 
+## 开发与监控工具
+
+| 资源 / 上游依据 | 最近核验 | 范围与适用限制 |
+| --- | --- | --- |
+| [LogBrew](https://logbrew.co/zh-Hans) / [MCP 文档](https://docs.logbrew.co/guides/mcp) | 2026-12-31 | 链接与官方文档；应用错误追踪、日志管理、分布式链路追踪、指标监控与托管 MCP 服务，免费档无需绑卡；未在本仓库运行示例 |
+
 ## 维护记录
 
 - 2026-11-05：建立首批逐项核验日期，范围包括链接、资源定位及上表官方 API 文档。没有把构建通过、HTTP 成功或上游自报成绩记作示例运行通过。
 - 2026-11-05：工程路线移除 LLM Cookbook 的两处推荐，替换旧版 LangChain quickstart、Agent、工具、SQL、memory、错误处理及异步/批量调用入口，更新对应学习目标。
+- 2026-12-31：在 `resources/tools.md` 的监控工具中补充 LogBrew，并核验中文首页、MCP 文档与定价页内容，未运行集成示例。

@@ -207,6 +207,7 @@ topic:
 - **Weights & Biases**：https://wandb.ai/
 - **MLflow**：https://github.com/mlflow/mlflow
 - **TensorBoard**：https://github.com/tensorflow/tensorboard
+- **LogBrew**：https://logbrew.co/zh-Hans 应用错误追踪、日志管理、分布式链路追踪与指标监控平台，支持 OpenTelemetry 与托管 MCP 服务器 `https://logbrew.co/mcp`，免费档含每月 10 万次错误、50 GB 日志、50 GB 指标与 5000 万条 Span，30 天保留且不限成员数，无需绑卡；最近核验：2026-12-31（链接与官方文档）
 
 ---
 
